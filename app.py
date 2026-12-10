@@ -556,6 +556,14 @@ def _find_free_port(preferred: int = 8745) -> int:
 
 
 def main():
+    # The Windows exe is built windowed (console=False), so sys.stdout and
+    # sys.stderr are None. Uvicorn's default logging config calls isatty() on
+    # them and crashes, so give them a real sink first.
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
     port = _find_free_port(8745)
     url = f"http://127.0.0.1:{port}"
     print(f"Starting T4US PDF at {url} ...")
@@ -565,7 +573,8 @@ def main():
         webbrowser.open(url)
 
     threading.Thread(target=_open_browser, daemon=True).start()
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+    # log_config=None skips uvicorn's dictConfig, which is what hit the None stream.
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning", log_config=None)
 
 
 if __name__ == "__main__":
