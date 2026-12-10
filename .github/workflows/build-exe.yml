@@ -1,0 +1,46 @@
+name: Build T4US_PDF Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Run automated feature tests on Windows
+        run: python tests/test_all_features.py
+
+      - name: Compile T4US_PDF.exe
+        run: pyinstaller --clean t4us_pdf.spec
+
+      - name: Verify T4US_PDF.exe was created
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist\T4US_PDF.exe")) {
+            Write-Error "dist\T4US_PDF.exe was not generated!"
+            exit 1
+          }
+          Get-Item "dist\T4US_PDF.exe" | Format-List Name, Length
+
+      - name: Upload T4US_PDF.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: T4US_PDF-Windows-EXE
+          path: dist/T4US_PDF.exe
+          retention-days: 30
