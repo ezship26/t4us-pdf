@@ -8,7 +8,15 @@ All-in-one offline PDF suite built for Transport4us LLC with all **37 tools** ac
 - **Organize (4):** Extract PDF, Rotate PDF, Delete PDF Pages, Add Pages to PDF.
 - **Sign (3):** Sign PDF (draw or type signature + date), Fill out PDF, Create fillable PDF.
 
-## Option 1: Build `T4US_PDF.exe` in the Cloud via GitHub Actions (No Python Required)
+## Install T4US PDF on Windows (install wizard)
+
+1. Download **T4US_PDF_Setup.exe** from the latest GitHub Actions run (artifact `T4US_PDF-Setup`).
+2. Double-click it and follow the wizard: choose the install folder and whether to create a desktop shortcut.
+3. T4US PDF installs into Program Files (or your user folder if you choose that), adds a Start menu entry and an uninstaller under Apps & features, then opens in your browser at `http://127.0.0.1:8745`.
+
+The app runs fully offline. Nothing is uploaded.
+
+## Option 1: Build `T4US_PDF.exe` and the install wizard in the Cloud via GitHub Actions (No Python Required)
 
 1. Create a new repository on GitHub and upload the contents of the `t4us_pdf/` folder (make sure `.github/workflows/build-exe.yml` is included).
 2. Open the **Actions** tab in your GitHub repository → select **Build T4US_PDF Windows EXE** → click **Run workflow** (or it runs automatically on push).
